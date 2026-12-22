@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan to clear all 6 pre-installed demo songs and starter playlists, disable automatic re-seeding on startup, and upgrade the Upload page to support multi-track batch uploads (such as 5 FLAC files) sharing one cover poster image with safe reference-counted poster deletion.",
+  "updatedAt": "2026-12-20T20:18:31.473650632Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

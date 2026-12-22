@@ -1,0 +1,6 @@
+{
+  "name": "Pulse",
+  "description": "A calm, responsive full-stack music player with album artwork, real-time audio visualization, playlists, search, and local media streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

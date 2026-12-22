@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence</title>
+    <meta name="description" content="A pure black liquid-glass music player with lossless FLAC streaming, poster color ambience, playlists, and admin curation." />
+    <meta property="og:title" content="Cadence" />
+    <meta property="og:description" content="A pure black liquid-glass music player with lossless FLAC streaming, poster color ambience, playlists, and admin curation." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Enforce pure black OLED mode and pearl accent before first paint.
+      (function () {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-accent', 'pearl');
+      })();
+    </script>
+  </head>
+  <body class="bg-black text-ink antialiased selection:bg-white/25 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

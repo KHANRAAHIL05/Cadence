@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Pure Black Liquid Glass Design System for Cadence.
+ * True OLED #000000 base with smoked translucent liquid-glass tiles, crisp
+ * specular top bevels, and monochrome pearl/white controls. Extracted poster
+ * color glows softly from behind via WallpaperLayer.
+ */
+:root,
+.dark {
+  --pulse-canvas: #000000;
+  --pulse-surface: rgba(14, 14, 16, 0.6);
+  --pulse-elevated: rgba(24, 24, 28, 0.72);
+  --pulse-line: rgba(255, 255, 255, 0.09);
+  --pulse-ink: #F5F5F7;
+  --pulse-ink-muted: #9BA0AA;
+  --pulse-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+  --pulse-glass-shadow: 0 20px 52px rgba(0, 0, 0, 0.72), 0 2px 10px rgba(0, 0, 0, 0.45);
+  --pulse-dock-bg: rgba(10, 10, 12, 0.76);
+  --pulse-dock-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 2px 12px rgba(0, 0, 0, 0.55);
+  --pulse-icon-tile: rgba(255, 255, 255, 0.06);
+  --pulse-danger: #F07E7E;
+  --pulse-danger-soft: rgba(240, 126, 126, 0.15);
+
+  /* Crisp monochrome pearl / white primary controls */
+  --pulse-accent: #FFFFFF;
+  --pulse-accent-hover: #E6E8EE;
+  --pulse-accent-fg: #000000;
+  --pulse-accent-soft: rgba(255, 255, 255, 0.14);
+}
+
+@theme inline {
+  --color-canvas: var(--pulse-canvas);
+  --color-surface: var(--pulse-surface);
+  --color-elevated: var(--pulse-elevated);
+  --color-line: var(--pulse-line);
+  --color-ink: var(--pulse-ink);
+  --color-ink-muted: var(--pulse-ink-muted);
+  --color-accent: var(--pulse-accent);
+  --color-accent-hover: var(--pulse-accent-hover);
+  --color-accent-fg: var(--pulse-accent-fg);
+  --color-accent-soft: var(--pulse-accent-soft);
+  --color-danger: var(--pulse-danger);
+  --color-danger-soft: var(--pulse-danger-soft);
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Outfit", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #000000;
+    color: var(--pulse-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    letter-spacing: 0.004em;
+  }
+
+  .font-display {
+    letter-spacing: -0.024em;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--pulse-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pulse-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Pure OLED black base; WallpaperLayer adds subtle extracted-poster radial glow behind glass tiles */
+.pulse-backdrop {
+  background-color: #000000;
+}
+
+/* Primary smoked Liquid Glass panel with specular top bevel and deep black shadow */
+.glass-panel {
+  background: var(--pulse-surface);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid var(--pulse-line);
+  box-shadow: var(--pulse-glass-highlight), var(--pulse-glass-shadow);
+}
+
+/* Nested liquid glass tile */
+.glass-panel-subtle {
+  background: var(--pulse-elevated);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--pulse-line);
+  box-shadow: var(--pulse-glass-highlight);
+}
+
+/* Floating Liquid Glass dock capsule */
+.glass-dock {
+  background: var(--pulse-dock-bg);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--pulse-glass-highlight), var(--pulse-dock-shadow);
+}
+
+/* Squircle frosted icon container */
+.glass-icon-tile {
+  background: var(--pulse-icon-tile);
+  border: 1px solid var(--pulse-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Tactile rounded control pills */
+.glass-pill {
+  background: var(--pulse-elevated);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--pulse-line);
+  box-shadow: var(--pulse-glass-highlight);
+}
+
+/* Range sliders for seek and volume controls */
+input[type="range"].pulse-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 18px;
+}
+
+input[type="range"].pulse-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].pulse-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  margin-top: -4.5px;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].pulse-range:hover::-webkit-slider-thumb,
+input[type="range"].pulse-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"].pulse-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].pulse-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle translucent scrollbars */
+.pulse-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.pulse-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pulse-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
